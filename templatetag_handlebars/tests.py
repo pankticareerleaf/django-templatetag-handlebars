@@ -30,17 +30,17 @@ class TemplateTagTest(TestCase):
         rendered = t.render(c)
         
         self.assertFalse(settings.USE_EMBER_STYLE_ATTRS)
-        self.failUnless('handlebars.js"></script>' in rendered)
-        self.failUnless('<script id="tpl-testing" type="text/x-handlebars-template">' in rendered)
-        self.failUnless('{{name}}' in rendered)
-        self.failUnless('{{{rawname}}}' in rendered)
-        self.failUnless('with translation' in rendered)
+        self.assertTrue('handlebars.js"></script>' in rendered)
+        self.assertTrue('<script id="tpl-testing" type="text/x-handlebars-template">' in rendered)
+        self.assertTrue('{{name}}' in rendered)
+        self.assertTrue('{{{rawname}}}' in rendered)
+        self.assertTrue('with translation' in rendered)
         # Those should not be rendered :
-        self.failUnless('{% trans %}' not in rendered)
-        self.failUnless('comments' not in rendered)
+        self.assertTrue('{% trans %}' not in rendered)
+        self.assertTrue('comments' not in rendered)
         # HTML should not be escaped
-        self.failUnless('<p>' in rendered)
-        self.failUnless('</p>' in rendered)
+        self.assertTrue('<p>' in rendered)
+        self.assertTrue('</p>' in rendered)
 
     # Set the Ember style settings to true here
     @override_settings(USE_EMBER_STYLE_ATTRS=True)
@@ -68,15 +68,15 @@ class TemplateTagTest(TestCase):
         rendered = t.render(c)
 
         self.assertTrue(settings.USE_EMBER_STYLE_ATTRS)
-        self.failUnless('handlebars.js"></script>' in rendered)
-        self.failUnless('<script type="text/x-handlebars" data-template-name="tpl-testing">' in rendered)
-        self.failUnless('{{name}}' in rendered)
-        self.failUnless('{{{rawname}}}' in rendered)
-        self.failUnless('with translation' in rendered)
+        self.assertTrue('handlebars.js"></script>' in rendered)
+        self.assertTrue('<script type="text/x-handlebars" data-template-name="tpl-testing">' in rendered)
+        self.assertTrue('{{name}}' in rendered)
+        self.assertTrue('{{{rawname}}}' in rendered)
+        self.assertTrue('with translation' in rendered)
         # Those should not be rendered :
-        self.failUnless('{% trans %}' not in rendered)
-        self.failUnless('comments' not in rendered)
+        self.assertTrue('{% trans %}' not in rendered)
+        self.assertTrue('comments' not in rendered)
         # HTML should not be escaped
-        self.failUnless('<p>' in rendered)
-        self.failUnless('</p>' in rendered)
+        self.assertTrue('<p>' in rendered)
+        self.assertTrue('</p>' in rendered)
 

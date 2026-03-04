@@ -1,6 +1,7 @@
 from django import template
 from django.conf import settings
-import six
+from django.utils.safestring import mark_safe
+
 
 register = template.Library()
 
@@ -84,7 +85,7 @@ class VerbatimNode(template.Node):
         output = ""
         # If its text we concatenate it, otherwise it's a node and we render it
         for bit in self.text_and_nodes:
-            if isinstance(bit, six.string_types):
+            if isinstance(bit, str):
                 output += bit
             else:
                 output += bit.render(context)
@@ -99,7 +100,7 @@ def verbatim(parser, token):
 
 @register.simple_tag
 def handlebars_js():
-    return """<script src="%shandlebars.js"></script>""" % settings.STATIC_URL
+    return mark_safe("""<script src="%shandlebars.js"></script>""" % settings.STATIC_URL)
 
 
 class HandlebarsNode(VerbatimNode):
@@ -123,11 +124,11 @@ class HandlebarsNode(VerbatimNode):
     def render(self, context):
         output = super(HandlebarsNode, self).render(context)
         if getattr(settings, 'USE_EMBER_STYLE_ATTRS', False) is True:
-            id_attr, script_type = 'data-template-name', 'text/x-handlebars'
+            script_type = 'text/x-handlebars'
+            head_script = '<script type="%s" data-template-name="%s">' % (script_type, self.template_id)
         else:
-            id_attr, script_type = 'id', 'text/x-handlebars-template'
-        head_script = '<script type="%s" %s="%s">' % (script_type, id_attr,
-                                                      self.template_id)
+            script_type = 'text/x-handlebars-template'
+            head_script = '<script id="%s" type="%s">' % (self.template_id, script_type)
         return """
         %s
         %s
